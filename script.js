@@ -2,7 +2,7 @@
 let activeFoodItem = null;
 let isGolden = false;
 
-// ── STATE MODO MANUAL ──
+// ── STATE MODO MANUAL ──-
 let manualTimeSet = 15 * 60;     
 let manualTimeSeconds = 15 * 60; 
 let tempC = 200; 
