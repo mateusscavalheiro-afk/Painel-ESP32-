@@ -19,7 +19,7 @@ let autoCurrentTemp = 25;
 function formatTime(totalSeconds) {
     const m = Math.floor(totalSeconds / 60);
     const s = totalSeconds % 60;
-    return ${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')};
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 
 // ── TAB SWITCH ──
@@ -130,7 +130,7 @@ function selectMode(el, temp, timeMinutes) {
         document.getElementById('btn-start-auto').textContent = '▶ INICIAR';
         document.getElementById('btn-start-auto').classList.remove('running');
 
-        showToast(✓ Selecionado: ${temp}° · ${timeMinutes}min);
+        showToast(`✓ Selecionado: ${temp}° · ${timeMinutes}min`);
     }
 }
 
