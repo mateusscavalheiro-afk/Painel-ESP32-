@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuChef – Painel de Controle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="panel-container">
+    <div class="panel-header">
+        <span class="panel-brand">◆ DuChef</span>
+        <div class="header-tabs">
+            <div class="tab active" onclick="switchTab('manual', event)">Manual Mode</div>
+            <div class="tab" onclick="switchTab('auto', event)">Automatic Mode</div>
+        </div>
+    </div>
+
+    <div id="manual" class="screen active">
+        <div class="control-row">
+            <div class="control-left">
+                <span class="label">TIMER</span>
+                <div class="display-value" id="timer-val">15:00</div>
+            </div>
+            <div class="controls">
+                <button class="btn-circle" onclick="adjust('timer', -1)">−</button>
+                <button class="btn-circle" onclick="adjust('timer', 1)">+</button>
+            </div>
+        </div>
+        <div class="control-row">
+            <div class="control-left">
+                <span class="label">TEMP</span>
+                <div class="display-value" id="temp-val">200°</div>
+            </div>
+            <div class="controls">
+                <button class="btn-circle" onclick="adjust('temp', -10)">−</button>
+                <button class="btn-circle" onclick="adjust('temp', 10)">+</button>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="golden-badge" onclick="toggleGolden(this)">GOLDEN</div>
+            <div class="auto-controls">
+                <button class="btn-cancel" id="btn-cancel-manual" onclick="cancelManual()" style="display: none;">⏹ CANCELAR</button>
+                <button class="btn-start" id="btn-start-manual" onclick="toggleStart()">▶ INICIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auto" class="screen">
+
+        <div class="menu-item" onclick="selectMode(this, 200, 25)">
+            <div class="menu-icon">🍗</div>
+            <span class="menu-text">CHICKEN</span>
+            <span class="menu-detail">200° · 25min</span>
+        </div>
+
+        <div class="menu-item" onclick="selectMode(this, 220, 30)">
+            <div class="menu-icon">🥩</div>
+            <span class="menu-text">MEAT</span>
+            <span class="menu-detail">220° · 30min</span>
+        </div>
+
+        <div class="menu-item" onclick="selectMode(this, 190, 20)">
+            <div class="menu-icon">🍟</div>
+            <span class="menu-text">FRENCH FRIES</span>
+            <span class="menu-detail">190° · 20min</span>
+        </div>
+
+        <div class="menu-item" onclick="selectMode(this, 180, 15)">
+            <div class="menu-icon">🍕</div>
+            <span class="menu-text">PIZZA</span>
+            <span class="menu-detail">180° · 15min</span>
+        </div>
+
+        <div class="menu-item" onclick="toggleSpecify(this)">
+            <div class="menu-icon">⚙️</div>
+            <span class="menu-text">SPECIFY</span>
+            <span class="menu-detail" id="specify-summary">—</span>
+            <span class="chevron" id="specify-chevron">▼</span>
+        </div>
+
+        <div class="specify-panel" id="specify-panel">
+            <div class="specify-inner">
+                <div class="specify-title">◆ Configuração personalizada</div>
+
+                <div class="specify-row">
+                    <span class="specify-label">TEMP</span>
+                    <div class="specify-slider-wrap">
+                        <input type="range" id="spec-temp" min="80" max="250" step="5" value="180" oninput="updateSpecify()">
+                    </div>
+                    <span class="specify-val" id="spec-temp-val">180°</span>
+                </div>
+
+                <div class="specify-row">
+                    <span class="specify-label">TEMPO</span>
+                    <div class="specify-slider-wrap">
+                        <input type="range" id="spec-time" min="1" max="60" step="1" value="20" oninput="updateSpecify()">
+                    </div>
+                    <span class="specify-val" id="spec-time-val">20min</span>
+                </div>
+
+                <button class="btn-apply" onclick="applySpecify()">▶ APLICAR CONFIGURAÇÃO</button>
+            </div>
+        </div>
+
+        <div class="menu-item" onclick="toggleMore(this)">
+            <div class="menu-icon" style="font-size:12px;letter-spacing:2px;">•••</div>
+            <span class="menu-text">MORE</span>
+            <span class="menu-detail"></span>
+            <span class="chevron" id="more-chevron">▼</span>
+        </div>
+
+        <div class="more-panel" id="more-panel">
+            <div class="more-item" onclick="selectMode(this, 170, 18)">
+                <div class="more-icon">🦐</div>
+                <span class="more-text">SHRIMP</span>
+                <span class="more-detail">170° · 18min</span>
+            </div>
+            <div class="more-item" onclick="selectMode(this, 185, 22)">
+                <div class="more-icon">🐟</div>
+                <span class="more-text">FISH</span>
+                <span class="more-detail">185° · 22min</span>
+            </div>
+            <div class="more-item" onclick="selectMode(this, 200, 35)">
+                <div class="more-icon">🥦</div>
+                <span class="more-text">VEGETABLES</span>
+                <span class="more-detail">200° · 35min</span>
+            </div>
+            <div class="more-item" onclick="selectMode(this, 160, 12)">
+                <div class="more-icon">🧆</div>
+                <span class="more-text">NUGGETS</span>
+                <span class="more-detail">160° · 12min</span>
+            </div>
+        </div>
+
+        <div class="panel-footer auto-footer" id="auto-footer" style="display: none;">
+            <div class="auto-status-group">
+                <div class="auto-status" id="auto-status-display">00:00</div>
+                <div class="auto-temp" id="auto-temp-display">25°</div>
+            </div>
+            <div class="auto-controls">
+                <button class="btn-cancel" onclick="cancelAuto()">⏹ CANCELAR</button>
+                <button class="btn-start" id="btn-start-auto" onclick="toggleAutoStart()">▶ INICIAR</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
